@@ -1,0 +1,132 @@
+/* ---------- Üst köşedeki düğmeler ---------- */
+.toolbar {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--text);
+  background: var(--glass-strong);
+  border: 1px solid var(--border);
+  transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
+}
+
+.icon-btn:hover {
+  transform: translateY(-2px) scale(1.06);
+}
+
+.icon-btn.on {
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.35);
+}
+
+/* ---------- Açık tema ---------- */
+html[data-theme="light"] {
+  --text: #231942;
+  --muted: #5b5680;
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-strong: rgba(255, 255, 255, 0.92);
+  --border: rgba(80, 60, 160, 0.2);
+  --accent-3: #0891b2;
+  --gold: #b45309;
+  background: #eef0ff;
+}
+
+html[data-theme="light"] body {
+  background:
+    radial-gradient(1100px 650px at 10% -10%, #dcd3ff 0%, transparent 60%),
+    radial-gradient(900px 600px at 100% 110%, #bfe9ff 0%, transparent 55%),
+    linear-gradient(160deg, #f5f3ff, #e6ecff);
+  background-attachment: fixed;
+}
+
+html[data-theme="light"] body::before,
+html[data-theme="light"] body::after {
+  opacity: 0.25;
+}
+
+html[data-theme="light"] h1 {
+  background: linear-gradient(90deg, #3b1d8f, #7c3aed 55%, #db2777);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html[data-theme="light"] .game-container {
+  box-shadow: 0 24px 60px rgba(76, 56, 160, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+html[data-theme="light"] .mode-btn,
+html[data-theme="light"] .cat-btn {
+  background: rgba(124, 58, 237, 0.07);
+  border-color: rgba(80, 60, 160, 0.18);
+  color: #3b2f6b;
+}
+
+html[data-theme="light"] .mode-btn:hover,
+html[data-theme="light"] .cat-btn:hover {
+  background: rgba(124, 58, 237, 0.14);
+  color: #231942;
+}
+
+html[data-theme="light"] .mode-btn.active,
+html[data-theme="light"] .cat-btn.active {
+  color: #ffffff;
+  border-color: transparent;
+}
+
+html[data-theme="light"] .level-tag {
+  color: #3b1d8f;
+  background: rgba(139, 92, 246, 0.18);
+  border-color: rgba(124, 58, 237, 0.35);
+}
+
+html[data-theme="light"] .progress-track {
+  background: rgba(80, 60, 160, 0.14);
+}
+
+html[data-theme="light"] .clue-box {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.14), rgba(236, 72, 153, 0.08));
+}
+
+html[data-theme="light"] .letter-box {
+  background: rgba(80, 60, 160, 0.07);
+  border-color: rgba(80, 60, 160, 0.3);
+}
+
+html[data-theme="light"] .letter-box.revealed {
+  background: linear-gradient(160deg, #6ee7b7, #34d399);
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+html[data-theme="light"] #guess-input {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+html[data-theme="light"] .message {
+  color: #b45309;
+}
+
+html[data-theme="light"] .key-btn.used-miss {
+  color: rgba(35, 25, 66, 0.35);
+  background: rgba(244, 63, 94, 0.12);
+}
+
+html[data-theme="light"] .key-btn:hover:not(:disabled) {
+  background: rgba(139, 92, 246, 0.25);
+}
+
+html[data-theme="light"] .btn-secondary:hover {
+  background: rgba(80, 60, 160, 0.12);
+}

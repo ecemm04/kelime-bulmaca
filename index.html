@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelime Bulmaca</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark-theme">
+  <section id="start-screen" class="start-screen">
+    <div class="start-card">
+      <div class="top-utility-bar">
+        <button id="theme-toggle-btn" type="button" class="util-btn">☀️ Aydınlık Mod</button>
+        <button id="sound-toggle-btn" type="button" class="util-btn">🔊 Ses Açık</button>
+        <button id="open-settings-btn" type="button" class="util-btn">⚙️ Ayarlar</button>
+      </div>
+
+      <h1 id="brand-title" class="brand-title">Kelime Bulmaca</h1>
+      <p id="brand-subtitle" class="brand-subtitle">Harfleri birleştir, bulmacayı tamamla.</p>
+
+      <button id="start-game-btn" type="button" class="primary-start-btn">Oyuna Başla</button>
+
+      <div id="career-summary-bar" class="career-summary-bar"></div>
+
+      <div class="calendar-box">
+        <div class="calendar-header">
+          <span id="calendar-month-label" class="calendar-month-label"></span>
+          <span id="visit-summary-label" class="visit-summary-label"></span>
+        </div>
+        <div class="calendar-weekdays">
+          <span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span>
+        </div>
+        <div id="visit-calendar-grid" class="calendar-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="settings-screen" class="settings-screen hidden">
+    <div class="start-card">
+      <div class="top-utility-bar">
+        <button id="close-settings-btn" type="button" class="util-btn">← Geri</button>
+        <span id="settings-title-badge" class="badge">⚙️ Ayarlar</span>
+      </div>
+
+      <div class="settings-group">
+        <div id="lang-label" class="settings-label">Dil / Language</div>
+        <div class="settings-options">
+          <button id="lang-tr-btn" type="button" class="choice-btn active" data-lang="tr">🇹🇷 Türkçe</button>
+          <button id="lang-en-btn" type="button" class="choice-btn" data-lang="en">🇬🇧 English</button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div id="theme-setting-label" class="settings-label">Görünüm Modu</div>
+        <div class="settings-options">
+          <button id="theme-dark-btn" type="button" class="choice-btn active" data-theme-choice="dark">🌙 Karanlık</button>
+          <button id="theme-light-btn" type="button" class="choice-btn" data-theme-choice="light">☀️ Aydınlık</button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div id="sound-setting-label" class="settings-label">Ses Efekti</div>
+        <div class="settings-options">
+          <button id="sound-on-btn" type="button" class="choice-btn active" data-sound-choice="true">🔊 Açık</button>
+          <button id="sound-off-btn" type="button" class="choice-btn" data-sound-choice="false">🔇 Kapalı</button>
+        </div>
+      </div>
+
+      <div class="settings-group reset-group">
+        <div id="reset-setting-label" class="settings-label">İlerleme ve Rekorlar</div>
+        <div id="settings-stats-preview" class="settings-stats-box"></div>
+        <button id="reset-stats-btn" type="button" class="danger-reset-btn">🗑️ Rekor ve İstatistikleri Sıfırla</button>
+        <div id="reset-feedback-msg" class="reset-feedback" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <main id="game-screen" class="game-container hidden">
+    <div class="game-topbar">
+      <button id="back-to-menu-btn" type="button" class="ghost-btn">← Menü</button>
+
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active" data-mode="classic">Klasik</button>
+        <button type="button" class="mode-btn" data-mode="rush">Hızlı</button>
+        <button type="button" class="mode-btn" data-mode="hardcore">Seri</button>
+      </div>
+
+      <div class="mini-toggles">
+        <button id="game-theme-btn" type="button" class="icon-btn" title="Tema">☀️</button>
+        <button id="game-sound-btn" type="button" class="icon-btn" title="Ses">🔊</button>
+      </div>
+    </div>
+
+    <div class="hud-row">
+      <span id="round-counter" class="badge">Seviye 1</span>
+      <span id="score" class="stat-pill">Puan: 0</span>
+      <span id="streak" class="stat-pill">Seri: 0</span>
+      <span id="best" class="stat-pill">Rekor: 0</span>
+      <span id="timer" class="stat-pill" style="display:none;">60s</span>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="progress-label">İlerleme</span>
+        <span id="found-counter">0 / 5 Kelime</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <div class="clue-card">
+      <div id="category" class="clue-category">GENEL</div>
+      <p id="clue" class="clue-text"></p>
+    </div>
+
+    <div id="word-slots" class="word-slots"></div>
+    <div id="bonus-words-box" class="bonus-words-box hidden"></div>
+    <div id="subwords-board" class="subwords-board"></div>
+
+    <div id="trace-preview" class="trace-preview">···</div>
+
+    <div class="wheel-stage">
+      <svg id="letter-wheel" class="letter-wheel" viewBox="0 0 260 260">
+        <defs>
+          <linearGradient id="traceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#a855f7" />
+            <stop offset="100%" stop-color="#ec4899" />
+          </linearGradient>
+          <marker id="arrowHead" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+            <polygon points="0 0, 7 3.5, 0 7" fill="#ec4899" />
+          </marker>
+        </defs>
+        <circle class="wheel-ring" cx="130" cy="130" r="112" />
+        <g id="wheel-lines"></g>
+        <line id="wheel-active-line" x1="0" y1="0" x2="0" y2="0" stroke="#f472b6" stroke-width="4" stroke-dasharray="6 4" opacity="0" />
+      </svg>
+      <div id="wheel-nodes" class="wheel-nodes"></div>
+    </div>
+
+    <div class="action-row">
+      <button id="shuffle-wheel-btn" type="button" class="action-btn">↻ Karıştır</button>
+      <button id="hint-btn" type="button" class="power-btn">Harf Aç (-20p)</button>
+      <button id="eliminate-btn" type="button" class="power-btn">Yanlış Ele (-15p)</button>
+    </div>
+
+    <div id="message" class="status-msg"></div>
+
+    <div class="footer-actions">
+      <button id="next-btn" type="button" class="next-btn hidden">Sonraki Seviye</button>
+      <button id="restart-btn" type="button" class="action-btn hidden">Baştan Başla</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
